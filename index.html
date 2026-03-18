@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecodeLabs | Frontend Project 4 — Form Design & Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-mark">DL</span>
+                <span class="logo-name">DecodeLabs</span>
+            </div>
+
+            <button class="nav-toggle" popovertarget="mobile-nav" aria-label="Open navigation menu">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+
+            <nav aria-label="Main navigation" class="nav-desktop">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#concepts">Concepts</a></li>
+                    <li><a href="#registration">Form</a></li>
+                    <li><a href="#architecture">Architecture</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#conclusion">Conclusion</a></li>
+                </ul>
+            </nav>
+
+            <button class="theme-toggle js-theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+                <span class="theme-icon" aria-hidden="true">🌙</span>
+            </button>
+
+            <div id="mobile-nav" popover class="nav-popover" aria-label="Mobile navigation">
+                <button class="nav-close" popovertarget="mobile-nav" popovertargetaction="hide" aria-label="Close navigation">✕</button>
+                <nav>
+                    <ul class="nav-popover-links">
+                        <li><a href="#about" popovertarget="mobile-nav" popovertargetaction="hide">About</a></li>
+                        <li><a href="#concepts" popovertarget="mobile-nav" popovertargetaction="hide">Concepts</a></li>
+                        <li><a href="#registration" popovertarget="mobile-nav" popovertargetaction="hide">Form</a></li>
+                        <li><a href="#architecture" popovertarget="mobile-nav" popovertargetaction="hide">Architecture</a></li>
+                        <li><a href="#faq" popovertarget="mobile-nav" popovertargetaction="hide">FAQ</a></li>
+                        <li><a href="#conclusion" popovertarget="mobile-nav" popovertargetaction="hide">Conclusion</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" aria-label="Hero banner">
+            <div class="hero-content">
+                <p class="hero-eyebrow">Industrial Training Kit · Batch 2026</p>
+                <h1>Form Design &amp; Validation</h1>
+                <p class="hero-sub">Project 4 — Engineering the Architecture of Trust 🔐</p>
+                <div class="hero-badges">
+                    <span class="badge">Input Validation</span>
+                    <span class="badge">Regex Logic</span>
+                    <span class="badge">ARIA Accessibility</span>
+                    <span class="badge">UX Feedback</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p class="section-tag">Welcome</p>
+                        <h2>Engineering the Architecture of Trust</h2>
+                        <p>
+                            Project 4 is your <strong>Optional Mastery Phase</strong>: Form Design &amp; Validation. This track isn't about
+                            "simple inputs"—it's about <strong>Data Integrity</strong> and <strong>User Experience</strong>.
+                        </p>
+                        <p>
+                            By finishing this, you demonstrate your ability to manage state and validation logic through
+                            <strong>pure programmatic architecture</strong>. A form is not just input boxes — it is your
+                            application's primary defense mechanism.
+                        </p>
+                        <div class="stat-row">
+                            <div class="stat-box">
+                                <span class="stat-number js-valid-count">0</span>
+                                <span class="stat-label">Valid Submits</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number js-error-count">0</span>
+                                <span class="stat-label">Errors Caught</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number js-field-count">0</span>
+                                <span class="stat-label">Fields Filled</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80"
+                            alt="A person working on a form design on a laptop"
+                            width="800" height="533"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPTS -->
+        <section class="skills" id="concepts">
+            <div class="section-container">
+                <p class="section-tag">Core Concepts</p>
+                <h2>The IPO Validation Pipeline</h2>
+                <p class="skills-hint">💡 Click any card to reveal the code pattern</p>
+                <ul class="skills-grid" role="list">
+                    <li class="skill-card js-flip-card" data-skill="structure">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <span class="skill-icon" aria-hidden="true">🏗️</span>
+                                <h3>Input (Structure)</h3>
+                                <p>Semantic HTML forms using proper tags — the containment perimeter where data is collected.</p>
+                            </div>
+                            <div class="card-back">
+                                <code class="code-snippet">&lt;form id="reg-form"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email"
+    required aria-describedby="email-error"&gt;
+&lt;/form&gt;</code>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="skill-card js-flip-card" data-skill="gatekeeper">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <span class="skill-icon" aria-hidden="true">🛡️</span>
+                                <h3>Process (Gatekeeper)</h3>
+                                <p>JavaScript and Regex logic gates that inspect data and prevent invalid payloads from passing.</p>
+                            </div>
+                            <div class="card-back">
+                                <code class="code-snippet">form.addEventListener('submit', (e) => {
+  e.preventDefault(); // Stop memory wipe
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(emailVal)) showError();
+});</code>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="skill-card js-flip-card" data-skill="communicator">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <span class="skill-icon" aria-hidden="true">📡</span>
+                                <h3>Output (Communicator)</h3>
+                                <p>Dynamic UI and ARIA systems that guide the user and block invalid payloads with clear feedback.</p>
+                            </div>
+                            <div class="card-back">
+                                <code class="code-snippet">inputEl.setAttribute('aria-invalid', 'true');
+errorSpan.textContent = 'Invalid email format.';
+errorSpan.hidden = false;
+inputEl.classList.add('is-error');</code>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="skill-card js-flip-card" data-skill="regex">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <span class="skill-icon" aria-hidden="true">🔍</span>
+                                <h3>Regex Inspector</h3>
+                                <p>Regular Expressions act as specialized ID scanners ensuring complex data conforms to exact patterns.</p>
+                            </div>
+                            <div class="card-back">
+                                <code class="code-snippet">// Strong password regex
+const pwRegex = /^(?=.*[A-Z])(?=.*[a-z])
+  (?=.*[0-9])(?=.*[#?!@$%^&*-]).{8,}$/;
+pwRegex.test(value); // true or false</code>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="skill-card js-flip-card" data-skill="aria">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <span class="skill-icon" aria-hidden="true">♿</span>
+                                <h3>ARIA Tether</h3>
+                                <p>Digital tethers connecting inputs to their error messages for screen-reader accessibility.</p>
+                            </div>
+                            <div class="card-back">
+                                <code class="code-snippet">// aria-invalid: flags constraint violation
+// aria-describedby: links input → error span
+&lt;input aria-invalid="true"
+  aria-describedby="email-error"&gt;
+&lt;span id="email-error" role="alert"&gt;</code>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="skill-card js-flip-card" data-skill="prevent">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <span class="skill-icon" aria-hidden="true">🚫</span>
+                                <h3>preventDefault Shield</h3>
+                                <p>Stops the browser's default HTTP refresh — protecting your JavaScript state and validation logic.</p>
+                            </div>
+                            <div class="card-back">
+                                <code class="code-snippet">form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  // Browser refresh BLOCKED ✓
+  // Custom validation runs safely ✓
+});</code>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- REGISTRATION FORM -->
+        <section class="form-section" id="registration">
+            <div class="section-container">
+                <div class="form-section-header">
+                    <p class="section-tag">Live Demo</p>
+                    <h2>Developer Registration Form</h2>
+                    <p class="form-intro">
+                        All validation runs in JavaScript — no browser defaults. Watch the real-time
+                        feedback engine respond to your input. Every field below demonstrates a different
+                        validation pattern from the IPO pipeline.
+                    </p>
+                </div>
+
+                <div class="form-layout">
+                    <!-- FORM PANEL -->
+                    <div class="form-panel">
+                        <!-- Success Banner (hidden by default) -->
+                        <div class="success-banner" id="success-banner" hidden aria-live="polite" role="status">
+                            <span class="success-icon" aria-hidden="true">✅</span>
+                            <div>
+                                <strong>Registration Successful!</strong>
+                                <p>Your payload has been approved and packaged. Welcome to DecodeLabs Batch 2026!</p>
+                            </div>
+                            <button class="success-close js-success-close" aria-label="Close success message">✕</button>
+                        </div>
+
+                        <form id="registration-form" class="reg-form" novalidate aria-label="Developer registration form">
+
+                            <!-- Full Name -->
+                            <div class="field-group" id="fg-name">
+                                <label class="field-label" for="full-name">
+                                    Full Name <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input
+                                        type="text"
+                                        id="full-name"
+                                        name="fullName"
+                                        class="field-input"
+                                        placeholder="e.g. Aryan Sharma"
+                                        required
+                                        autocomplete="name"
+                                        aria-describedby="name-error name-hint"
+                                        aria-required="true"
+                                    >
+                                    <span class="field-status-icon" aria-hidden="true"></span>
+                                </div>
+                                <span class="field-hint" id="name-hint">Enter your full legal name (2–60 characters).</span>
+                                <span class="field-error" id="name-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="field-group" id="fg-email">
+                                <label class="field-label" for="email">
+                                    Email Address <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        class="field-input"
+                                        placeholder="you@example.com"
+                                        required
+                                        autocomplete="email"
+                                        aria-describedby="email-error email-hint"
+                                        aria-required="true"
+                                    >
+                                    <span class="field-status-icon" aria-hidden="true"></span>
+                                </div>
+                                <span class="field-hint" id="email-hint">Must contain @, domain, and a valid TLD.</span>
+                                <span class="field-error" id="email-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="field-group" id="fg-phone">
+                                <label class="field-label" for="phone">
+                                    Phone Number <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        name="phone"
+                                        class="field-input"
+                                        placeholder="+91 98765 43210"
+                                        required
+                                        autocomplete="tel"
+                                        aria-describedby="phone-error phone-hint"
+                                        aria-required="true"
+                                    >
+                                    <span class="field-status-icon" aria-hidden="true"></span>
+                                </div>
+                                <span class="field-hint" id="phone-hint">10-digit Indian number. Optional +91 prefix accepted.</span>
+                                <span class="field-error" id="phone-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="field-group" id="fg-password">
+                                <label class="field-label" for="password">
+                                    Password <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input
+                                        type="password"
+                                        id="password"
+                                        name="password"
+                                        class="field-input"
+                                        placeholder="Min. 8 chars, mixed case, number, symbol"
+                                        required
+                                        autocomplete="new-password"
+                                        aria-describedby="password-error password-strength-desc"
+                                        aria-required="true"
+                                    >
+                                    <button type="button" class="toggle-password js-toggle-password" aria-label="Show password" data-target="password">
+                                        <span aria-hidden="true">👁️</span>
+                                    </button>
+                                </div>
+                                <!-- Password Strength Meter -->
+                                <div class="strength-meter" aria-hidden="true">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill js-strength-fill" data-level="0"></div>
+                                    </div>
+                                    <span class="strength-label js-strength-label">Strength</span>
+                                </div>
+                                <span class="field-hint" id="password-strength-desc">
+                                    Must have: uppercase, lowercase, number, special char (#?!@$%^&amp;*-), min 8 chars.
+                                </span>
+                                <span class="field-error" id="password-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="field-group" id="fg-confirm">
+                                <label class="field-label" for="confirm-password">
+                                    Confirm Password <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input
+                                        type="password"
+                                        id="confirm-password"
+                                        name="confirmPassword"
+                                        class="field-input"
+                                        placeholder="Re-enter your password"
+                                        required
+                                        autocomplete="new-password"
+                                        aria-describedby="confirm-error"
+                                        aria-required="true"
+                                    >
+                                    <button type="button" class="toggle-password js-toggle-password" aria-label="Show confirm password" data-target="confirm-password">
+                                        <span aria-hidden="true">👁️</span>
+                                    </button>
+                                </div>
+                                <span class="field-error" id="confirm-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Track -->
+                            <div class="field-group" id="fg-track">
+                                <label class="field-label" for="track">
+                                    Learning Track <span class="required-star" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper select-wrapper">
+                                    <select
+                                        id="track"
+                                        name="track"
+                                        class="field-input field-select"
+                                        required
+                                        aria-describedby="track-error"
+                                        aria-required="true"
+                                    >
+                                        <option value="">— Choose your track —</option>
+                                        <option value="frontend">Frontend Development</option>
+                                        <option value="backend">Backend Development</option>
+                                        <option value="fullstack">Full-Stack Engineering</option>
+                                        <option value="devops">DevOps & Cloud</option>
+                                        <option value="dsml">Data Science & ML</option>
+                                    </select>
+                                    <span class="select-arrow" aria-hidden="true">▾</span>
+                                </div>
+                                <span class="field-error" id="track-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- GitHub URL -->
+                            <div class="field-group" id="fg-github">
+                                <label class="field-label" for="github">
+                                    GitHub Profile URL <span class="optional-tag">(Optional)</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input
+                                        type="url"
+                                        id="github"
+                                        name="github"
+                                        class="field-input"
+                                        placeholder="https://github.com/yourusername"
+                                        autocomplete="url"
+                                        aria-describedby="github-error github-hint"
+                                    >
+                                    <span class="field-status-icon" aria-hidden="true"></span>
+                                </div>
+                                <span class="field-hint" id="github-hint">Must start with https://github.com/</span>
+                                <span class="field-error" id="github-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Bio -->
+                            <div class="field-group" id="fg-bio">
+                                <label class="field-label" for="bio">
+                                    Short Bio <span class="optional-tag">(Optional)</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <textarea
+                                        id="bio"
+                                        name="bio"
+                                        class="field-input field-textarea"
+                                        placeholder="Tell us about yourself (max 250 characters)..."
+                                        rows="3"
+                                        maxlength="250"
+                                        aria-describedby="bio-counter bio-error"
+                                    ></textarea>
+                                </div>
+                                <div class="bio-footer">
+                                    <span class="field-error" id="bio-error" role="alert" aria-live="polite" hidden></span>
+                                    <span class="char-counter js-char-counter" id="bio-counter" aria-live="polite">0 / 250</span>
+                                </div>
+                            </div>
+
+                            <!-- Terms -->
+                            <div class="field-group field-group--checkbox" id="fg-terms">
+                                <label class="checkbox-label">
+                                    <input
+                                        type="checkbox"
+                                        id="terms"
+                                        name="terms"
+                                        class="checkbox-input"
+                                        aria-describedby="terms-error"
+                                        required
+                                    >
+                                    <span class="checkbox-custom" aria-hidden="true"></span>
+                                    <span class="checkbox-text">
+                                        I agree to the <a href="#" class="inline-link">Terms of Service</a> and
+                                        <a href="#" class="inline-link">Privacy Policy</a>
+                                        <span class="required-star" aria-hidden="true">*</span>
+                                    </span>
+                                </label>
+                                <span class="field-error" id="terms-error" role="alert" aria-live="polite" hidden></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="submit-btn js-submit-btn" aria-describedby="submit-status">
+                                <span class="submit-text">Submit Registration</span>
+                                <span class="submit-icon" aria-hidden="true">→</span>
+                            </button>
+                            <span id="submit-status" class="sr-only" aria-live="polite"></span>
+
+                        </form>
+                    </div>
+
+                    <!-- PAYLOAD PANEL (live JSON preview) -->
+                    <aside class="payload-panel" aria-label="Live form data preview">
+                        <div class="payload-header">
+                            <span class="payload-dot payload-dot--pending js-payload-dot"></span>
+                            <h3>Payload Inspector</h3>
+                        </div>
+                        <p class="payload-desc">Live JSON output — updates as you fill the form.</p>
+                        <pre class="payload-code" aria-live="polite"><code class="js-payload-output">{
+  "status": "awaiting_input"
+}</code></pre>
+
+                        <div class="regex-tester" id="regex-demo">
+                            <h4>🔬 Regex Live Tester</h4>
+                            <p>Test a value against a built-in pattern:</p>
+                            <select class="regex-select js-regex-select" aria-label="Choose regex pattern">
+                                <option value="email">Email Pattern</option>
+                                <option value="password">Password Policy</option>
+                                <option value="phone">Phone Number</option>
+                                <option value="github">GitHub URL</option>
+                            </select>
+                            <div class="input-wrapper" style="margin-top: 0.5rem;">
+                                <input type="text" class="field-input js-regex-input" placeholder="Type to test..." aria-label="Value to test against regex">
+                            </div>
+                            <div class="regex-result js-regex-result" aria-live="polite">
+                                <span class="regex-badge">Enter a value above</span>
+                            </div>
+                            <code class="regex-pattern js-regex-pattern" aria-label="Current regex pattern"></code>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE SECTION -->
+        <section class="requirements" id="architecture">
+            <div class="section-container">
+                <p class="section-tag">Engineering Breakdown</p>
+                <h2>The Validation Architecture</h2>
+                <p style="max-width: 680px; margin: 0 auto var(--space-lg); text-align: center; color: var(--clr-text-muted);">
+                    Every field in the form above is protected by a dedicated validation gate.
+                    Here is a breakdown of each layer of the deployed validation engine.
+                </p>
+                <ul class="arch-grid" role="list">
+                    <li class="arch-card reveal-on-scroll">
+                        <div class="arch-number">01</div>
+                        <h3>Semantic Skeleton</h3>
+                        <p>Uses <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, and <code>&lt;button type="submit"&gt;</code> — correct structural tags, not random divs. Every input has a <code>for</code>-linked label.</p>
+                        <div class="arch-tag">Phase 1 · HTML</div>
+                    </li>
+                    <li class="arch-card reveal-on-scroll">
+                        <div class="arch-number">02</div>
+                        <h3>Default Threat Neutralized</h3>
+                        <p><code>novalidate</code> on the form disables browser popups. <code>event.preventDefault()</code> blocks the HTTP refresh — your validation logic is now the sole gatekeeper.</p>
+                        <div class="arch-tag">Phase 2 · JS Shield</div>
+                    </li>
+                    <li class="arch-card reveal-on-scroll">
+                        <div class="arch-number">03</div>
+                        <h3>Regex Logic Gates</h3>
+                        <p>Each field passes through a dedicated regex inspector: email syntax, strict password policy (uppercase + lowercase + digit + symbol + 8 chars), phone format, and GitHub URL pattern.</p>
+                        <div class="arch-tag">Phase 2 · Regex</div>
+                    </li>
+                    <li class="arch-card reveal-on-scroll">
+                        <div class="arch-number">04</div>
+                        <h3>Cross-Field Validation</h3>
+                        <p>Confirm Password cross-references the Password field — a rule impossible with HTML5 alone. JavaScript compares both values and flags a mismatch with a precise error message.</p>
+                        <div class="arch-tag">Phase 2 · Logic</div>
+                    </li>
+                    <li class="arch-card reveal-on-scroll">
+                        <div class="arch-number">05</div>
+                        <h3>ARIA Accessibility Tether</h3>
+                        <p><code>aria-invalid="true"</code> flags constraint violations. <code>aria-describedby</code> physically links each input to its error <code>&lt;span&gt;</code> so screen readers announce the exact error on focus.</p>
+                        <div class="arch-tag">Phase 3 · ARIA</div>
+                    </li>
+                    <li class="arch-card reveal-on-scroll">
+                        <div class="arch-number">06</div>
+                        <h3>Dynamic UI Communicator</h3>
+                        <p>On blur validation, real-time strength meters, character counters, success banners, and a live JSON payload inspector — all dynamically injected via DOM manipulation, zero page refresh.</p>
+                        <div class="arch-tag">Phase 3 · UX</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq">
+            <div class="section-container">
+                <p class="section-tag">FAQ</p>
+                <h2>Common Questions</h2>
+                <ul class="accordion" role="list" id="js-accordion">
+
+                    <li class="accordion-item js-accordion-item">
+                        <button class="accordion-trigger js-accordion-trigger" aria-expanded="false">
+                            <span>Why use <code>novalidate</code> if HTML5 validation exists?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>HTML5's built-in validation is fast to implement but uncontrollable — error bubbles are browser-styled, cannot be positioned, and are inaccessible on some devices. Using <code>novalidate</code> hands full control to JavaScript, enabling branded error messages, precise ARIA tethers, and cross-field rules like "confirm password must match password."</p>
+                        </div>
+                    </li>
+
+                    <li class="accordion-item js-accordion-item">
+                        <button class="accordion-trigger js-accordion-trigger" aria-expanded="false">
+                            <span>What is the difference between syntax validation and email verification?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>Regex syntax validation checks that the address <em>looks</em> correct (has @, a domain, a TLD). It catches typos like <code>user@</code> or <code>user.com</code>. However, it cannot verify the inbox actually <em>exists</em> — only a server-side query or specialized API can do that. Guard the gate, but don't over-engineer the fence.</p>
+                        </div>
+                    </li>
+
+                    <li class="accordion-item js-accordion-item">
+                        <button class="accordion-trigger js-accordion-trigger" aria-expanded="false">
+                            <span>When should I validate — on blur or on submit?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>Both. <strong>Blur validation</strong> (when the user leaves a field) gives immediate, non-interrupting feedback — you validate only the field they just finished. <strong>Submit validation</strong> is the final checkpoint that scans all fields before the payload is approved. This approach avoids the poor UX of screaming errors at users while they're still typing.</p>
+                        </div>
+                    </li>
+
+                    <li class="accordion-item js-accordion-item">
+                        <button class="accordion-trigger js-accordion-trigger" aria-expanded="false">
+                            <span>What does <code>aria-invalid</code> actually do?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p>When set to <code>"true"</code>, <code>aria-invalid</code> instantly signals assistive technologies (screen readers) that the input's current value violates a constraint. Combined with <code>aria-describedby</code> pointing to your error <code>&lt;span&gt;</code>, the screen reader will announce the precise error message the moment the field gains focus — creating a fully accessible UX without relying on visual color alone.</p>
+                        </div>
+                    </li>
+
+                    <li class="accordion-item js-accordion-item">
+                        <button class="accordion-trigger js-accordion-trigger" aria-expanded="false">
+                            <span>Is frontend validation enough to secure an application?</span>
+                            <span class="accordion-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="accordion-panel" hidden>
+                            <p><strong>No — never rely solely on frontend validation for security.</strong> JavaScript can be bypassed by anyone using browser DevTools or by sending a raw HTTP request. Frontend validation is about <em>user experience</em>: guiding honest users to enter correct data quickly. Server-side validation is your actual security layer and must always be the authoritative checkpoint before data is stored or processed.</p>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="conclusion" id="conclusion">
+            <div class="section-container">
+                <div class="conclusion-card">
+                    <span class="conclusion-emoji" aria-hidden="true">🎓</span>
+                    <h2>You Are Not Just Coding a Form.</h2>
+                    <h3>You Are Architecting Trust.</h3>
+                    <p>
+                        By completing Project 4, you've proven you can build production-grade input systems that
+                        enforce data integrity, communicate errors accessibly, and deliver a professional user experience.
+                        Submit your completed files to the portal for final verification.
+                    </p>
+                    <p class="conclusion-sub">
+                        Keep designing. Keep learning. Keep building the future. 🚀
+                    </p>
+                    <div class="conclusion-badges">
+                        <span class="badge badge--success">✓ Structure (HTML)</span>
+                        <span class="badge badge--success">✓ Shield (JS)</span>
+                        <span class="badge badge--success">✓ Scan (Regex)</span>
+                        <span class="badge badge--success">✓ Communicate (UI/ARIA)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-mark">DL</span>
+                    <span class="logo-name">DecodeLabs</span>
+                </div>
+                <p>Industrial Training Kit — Batch 2026</p>
+            </div>
+            <address class="footer-contact">
+                <a href="tel:+918933006408">+91 89330 06408</a>
+                <a href="mailto:decodelabs.tech@gmail.com">decodelabs.tech@gmail.com</a>
+                <a href="https://www.decodelabs.tech" target="_blank" rel="noopener">www.decodelabs.tech</a>
+                <span>Greater Lucknow, India</span>
+            </address>
+            <p class="footer-copy">© 2026 DecodeLabs. All rights reserved. Project 4 — Form Design &amp; Validation.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
